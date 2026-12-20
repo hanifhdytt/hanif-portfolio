@@ -1,0 +1,27 @@
+/* ---- Viewer ---- */
+.overlay { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; background: rgba(8,8,8,.95); color: #f4f4f4; }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px var(--pad); }
+.bar b { display: block; font-weight: 500; }
+.bar span { color: #929292; font-size: 14px; }
+.actions { display: flex; gap: 8px; }
+.actions button, .actions a { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid #333; border-radius: 50%; background: transparent; color: #f4f4f4; cursor: pointer; transition: background .2s; }
+.actions button:hover, .actions a:hover { background: #262626; }
+.stage { flex: 1; min-height: 0; display: flex; overflow: hidden; padding: 0 var(--pad) 16px; }
+.stage.zoomed { overflow: auto; }
+.figure { margin: auto; touch-action: pan-y; }
+.img { display: block; max-width: 100%; max-height: calc(100vh - 150px); object-fit: contain; cursor: zoom-in; border-radius: 4px; }
+.imgZoom { display: block; width: min(180vw, 2400px); max-width: none; height: auto; cursor: zoom-out; border-radius: 4px; }
+.nav { position: absolute; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #333; border-radius: 50%; background: rgba(16,16,16,.7); color: #fff; cursor: pointer; transition: background .2s; }
+.nav:hover { background: #4567d8; border-color: #4567d8; }
+.prev { left: 16px; }
+.next { right: 16px; }
+.details { display: flex; flex-wrap: wrap; gap: 8px 40px; margin: 0; padding: 14px var(--pad) 22px; border-top: 1px solid #262626; font-size: 14px; }
+.details dt { color: #4567d8; }
+.details dd { margin: 2px 0 0; color: #cfcfcf; }
+@media (max-width: 640px) { .nav { width: 40px; height: 40px; } .prev { left: 8px; } .next { right: 8px; } }
+
+/* ---- Kartu project (tombol) ---- */
+.trigger { display: block; width: 100%; padding: 0; border: 0; font: inherit; color: inherit; text-align: left; }
+.trigger::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(0deg, rgba(0,0,0,.6), transparent 45%); }
+.hint { position: absolute; top: 14px; right: 14px; z-index: 2; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(16,16,16,.6); backdrop-filter: blur(6px); color: #fff; opacity: .85; transition: background .25s, opacity .25s; }
+.trigger:hover .hint, .trigger:focus-visible .hint { background: #4567d8; opacity: 1; }

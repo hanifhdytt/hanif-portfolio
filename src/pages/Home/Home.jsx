@@ -1,76 +1,52 @@
-import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { ArrowUpRight, Plus, MessageCircle, Instagram, Linkedin } from 'lucide-react'
 import Navbar from '../../components/Navbar/Navbar.jsx'
 import Img from '../../components/Img.jsx'
 import { go } from '../../components/scrollTo.js'
-import Magnetic from '../../components/Magnetic.jsx'
-import { TiltLink } from '../../components/Tilt.jsx'
 import { Stagger, Heading, rise } from '../../components/Reveal.jsx'
 import s from './Home.module.css'
 
+const MotionLink = motion.create(Link)
+
 // TODO: ganti nomor WhatsApp dan link social media
-const WA = '62XXXXXXXXXX'
+const WA = '6285942594780'
 const waLink = `https://wa.me/${WA}?text=${encodeURIComponent('Halo Hanif, saya ingin berdiskusi tentang kerja sama.')}`
-const INSTAGRAM = 'https://instagram.com/'
+const INSTAGRAM = 'https://www.instagram.com/hanifhdytt/'
 const LINKEDIN = 'https://linkedin.com/'
 
 // TODO: ganti nama project / event dengan yang asli. Foto: public/images/creative & public/images/mc
 const creative = [
-  { name: 'Nama Project 1', cat: 'Branding', img: 'images/creative/p1.jpg' },
-  { name: 'Nama Project 2', cat: 'Social Media Design', img: 'images/creative/p2.jpg' },
-  { name: 'Nama Project 3', cat: 'Digital Campaign', img: 'images/creative/p3.jpg' },
+  { name: 'Duta Kampus ULBI', cat: 'Branding', img: 'images/creative/p1.png' },
+  { name: 'Duta Kampus ULBI', cat: 'Social Media Design', img: 'images/creative/p2.png' },
+  { name: 'Digital Marketing KAI', cat: 'Digital Campaign', img: 'images/creative/p3.png' },
 ]
 const mc = [
-  { tag: 'Corporate', name: 'Nama event', img: 'images/mc/portrait.jpg' },
-  { tag: 'Campus', name: 'Nama event', img: 'images/mc/h1.jpg' },
-  { tag: 'Ceremonial', name: 'Nama event', img: 'images/mc/h2.jpg' },
-  { tag: 'Community', name: 'Nama event', img: 'images/mc/h3.jpg' },
+  { tag: 'Corporate', name: 'Peringatan 40th ISTMI', img: 'images/mc/portrait.png' },
+  { tag: 'Campus', name: 'Digination HIMABIG', img: 'images/mc/h1.JPG' },
+  { tag: 'Ceremonial', name: 'Launching Beasiswa APERTI BUMN', img: 'images/mc/h2.jpeg' },
+  { tag: 'Community', name: 'Kuliah Umum Bisnis Digital', img: 'images/mc/h3.jpeg' },
 ]
 
-const line = (i) => ({
-  initial: { y: '105%' }, animate: { y: 0 },
-  transition: { duration: 0.8, delay: 0.15 + i * 0.12, ease: [0.22, 1, 0.36, 1] },
-})
-
 export default function Home() {
-  const heroRef = useRef(null)
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
-  const imgY = useTransform(scrollYProgress, [0, 1], ['0%', '14%'])
-  const imgScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.15])
-  const copyY = useTransform(scrollYProgress, [0, 1], [0, -70])
-  const copyOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0])
   return (
     <div>
       <Navbar variant="glass" sections={[['Portfolio', 'portfolio'], ['Contact', 'contact']]} />
 
       {/* HERO */}
-      <section className={s.hero} ref={heroRef}>
-        <motion.div className={s.heroImgWrap} style={{ y: imgY, scale: imgScale }}>
-          <Img src="images/profile/hanif.jpg" alt="Potret Hanif Hidayat" className={s.heroImg} />
-        </motion.div>
+      <section className={s.hero}>
+        <div className={s.photo}>
+          <Img src="images/profile/hanif.jpg" alt="Hanif Hidayat" className={s.heroImg} eager />
+        </div>
         <div className={s.shade} />
         <div className={s.heroInner}>
-          <motion.div className={s.top} style={{ y: copyY, opacity: copyOpacity }}>
-            <div className={s.copy}>
-              <h1>
-                {['Two different fields.', 'One creative mind.'].map((l, i) => (
-                  <span className={s.mask} key={l}><motion.span {...line(i)}>{l}</motion.span></span>
-                ))}
-              </h1>
-              <p className={s.sub}>Visual communication, digital strategy, and live hosting by Hanif Hidayat.</p>
-              <Magnetic>
-                <a href="#portfolio" onClick={go('portfolio')} className={s.cta}>
-                  <span>Explore My Portfolio</span>
-                  <span className={s.ctaIcon}><ArrowUpRight size={18} /></span>
-                </a>
-              </Magnetic>
-            </div>
-            <motion.div className={s.keywords} variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 0.7 } } }} initial="hidden" animate="show">
-              {['Branding', 'Digital Marketing', 'Event Hosting', 'Public Speaking'].map((k) => <motion.span key={k} variants={rise}>{k}</motion.span>)}
-              <motion.small variants={rise}>Creative work and stage presence, one professional.</motion.small>
-            </motion.div>
+          <motion.div className={s.copy} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: 'easeOut' }}>
+            <h1><span>Two different fields.</span><span>One creative mind.</span></h1>
+            <p className={s.sub}>Visual communication, digital strategy, and live hosting by Hanif Hidayat.</p>
+            <a href="#portfolio" onClick={go('portfolio')} className={s.cta}>
+              <span>Explore My Portfolio</span>
+              <span className={s.ctaIcon}><ArrowUpRight size={18} /></span>
+            </a>
           </motion.div>
           <div className={s.bottom}>
             <div className={s.quick}>
@@ -94,15 +70,15 @@ export default function Home() {
         </Heading>
         <Stagger className={s.trio}>
           {creative.map((p, i) => (
-            <TiltLink to="/creative" key={p.name} variants={rise} data-cursor="View" className={`${s.pcard} ${i === 1 ? s.mid : ''}`}>
+            <MotionLink to="/creative" key={p.name} variants={rise} className={`${s.pcard} ${i === 1 ? s.mid : ''}`}>
               <Img src={p.img} alt={p.name} className={s.pimg} />
               <div className={s.cap}><b>{p.name}</b><span>{p.cat}</span></div>
-            </TiltLink>
+            </MotionLink>
           ))}
         </Stagger>
         <div className={s.workFoot}>
           <p><Plus size={28} strokeWidth={1.2} /> Branding, social media, presentation, and digital campaigns.</p>
-          <Magnetic><Link to="/creative" className={s.outline}>Explore Creative &amp; Digital <ArrowUpRight size={16} /></Link></Magnetic>
+          <Link to="/creative" className={s.outline}>Explore Creative &amp; Digital <ArrowUpRight size={16} /></Link>
         </div>
       </section>
 
@@ -111,17 +87,17 @@ export default function Home() {
         <div className={s.mcHead}>
           <div>
             <Heading tag="h2">Master of Ceremony</Heading>
-            <Magnetic><Link to="/mc" className={s.pill}>View MC Portfolio <ArrowUpRight size={16} /></Link></Magnetic>
+            <Link to="/mc" className={s.pill}>View MC Portfolio <ArrowUpRight size={16} /></Link>
           </div>
           <p>Hosting formal, campus, ceremonial, and community events with calm, clear delivery.</p>
         </div>
-        <Stagger className={s.stagger} gap={0.14}>
+        <Stagger className={s.stagger}>
           {mc.map((m) => (
-            <TiltLink max={4} to="/mc" key={m.tag} variants={rise} data-cursor="View" className={s.mcard}>
+            <MotionLink to="/mc" key={m.tag} variants={rise} className={s.mcard}>
               <Img src={m.img} alt={m.name} className={s.pimg} />
               <span className={s.tagPill}>{m.tag}</span>
               <div className={s.cap}><b>{m.name}</b></div>
-            </TiltLink>
+            </MotionLink>
           ))}
         </Stagger>
       </section>
@@ -129,7 +105,7 @@ export default function Home() {
       {/* CONTACT */}
       <section id="contact" className={s.contact}>
         <Heading tag="h2">Let's work together.</Heading>
-        <Magnetic><a href={waLink} target="_blank" rel="noreferrer" className={s.waBtn}><MessageCircle size={18} /> Chat via WhatsApp</a></Magnetic>
+        <a href={waLink} target="_blank" rel="noreferrer" className={s.waBtn}><MessageCircle size={18} /> Chat via WhatsApp</a>
         <footer>© {new Date().getFullYear()} Hanif Hidayat</footer>
       </section>
     </div>

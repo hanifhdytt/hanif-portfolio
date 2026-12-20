@@ -1,14 +1,16 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowUpRight, MessageCircle } from 'lucide-react'
+import { ArrowUpRight, MessageCircle, Maximize2 } from 'lucide-react'
 import useTheme from '../../components/useTheme.js'
 import Navbar from '../../components/Navbar/Navbar.jsx'
 import { Stagger, Heading, rise } from '../../components/Reveal.jsx'
-import Magnetic from '../../components/Magnetic.jsx'
 import Img from '../../components/Img.jsx'
+import Viewer from './Viewer.jsx'
 import s from './Creative.module.css'
+import v from './Viewer.module.css'
 
-const WA = '62XXXXXXXXXX' // TODO: nomor WhatsApp
+const WA = '6285942594780' // TODO: nomor WhatsApp
 const wa = `https://wa.me/${WA}?text=${encodeURIComponent('Halo Hanif, saya ingin diskusi project kreatif.')}`
 
 const services = [
@@ -20,24 +22,25 @@ const services = [
   ['Digital Marketing Strategy', 'Strategi berbasis tujuan dan data performa.'],
 ]
 
-// TODO: ganti dengan project asli. Gambar: public/images/creative/<file>
+// Gambar: public/images/creative/<file>
+// Opsional per project: role, objective, result -> otomatis tampil di viewer kalau diisi
 const projects = [
-  { name: 'Nama Project 1', cat: 'Branding & Visual Identity', role: 'Isi peran Hanif', objective: 'Isi tujuan project', result: 'Isi hasil (jika ada)', img: 'images/creative/p1.jpg', size: 'big' },
-  { name: 'Nama Project 2', cat: 'Social Media Design', role: 'Isi peran Hanif', objective: 'Isi tujuan project', result: 'Isi hasil (jika ada)', img: 'images/creative/p2.jpg', size: 'tall' },
-  { name: 'Nama Project 3', cat: 'Presentation Design', role: 'Isi peran Hanif', objective: 'Isi tujuan project', result: 'Isi hasil (jika ada)', img: 'images/creative/p3.jpg', size: 'wide' },
-  { name: 'Nama Project 4', cat: 'Digital Campaign', role: 'Isi peran Hanif', objective: 'Isi tujuan project', result: 'Isi hasil (jika ada)', img: 'images/creative/p4.jpg', size: 'tall' },
-  { name: 'Nama Project 5', cat: 'Social Media Management', role: 'Isi peran Hanif', objective: 'Isi tujuan project', result: 'Isi hasil (jika ada)', img: 'images/creative/p5.jpg', size: 'big' },
+  { name: 'Promotion Pamflet UNDIP', cat: 'Branding & Visual Identity', img: 'images/creative/p4.png', size: 'big' },
+  { name: 'Campaign KNA PT KAI', cat: 'Social Media Design', img: 'images/creative/p5.png', size: 'tall' },
+  { name: 'Bintang Gemilang', cat: 'Thumbnail Music Video', img: 'images/creative/p6.png', size: 'wide' },
+  { name: 'Campaign Duta Kampus ULBI ', cat: 'Digital Campaign', img: 'images/creative/p7.png', size: 'tall' },
+  { name: 'Design Logo Open Recruitment', cat: 'Logo Design', img: 'images/creative/p8.png', size: 'big' },
 ]
 
 const experience = [
-  ['2024 – sekarang', 'Isi peran / klien', 'Isi keterangan singkat'],
-  ['2023', 'Isi peran / kolaborasi', 'Isi keterangan singkat'],
+  ['Februari 2024 – Februari 2025 ', 'Multimedia / Duta Kampus ULBI', 'Selama satu tahun penuh meningkatkan image organisasi melalui design feeds Instagram'],
+  ['September 2025 – Januari 2026 ', 'Koordinator Multimedia / Duta Kampus ULBI', 'Dipercaya dalam menyusun, membuat, dan mengimplementasikan konsep dalam acara Grand Final Duta Kampus ULBI'],
+  ['Agustus 2026 - Oktober 2026', 'Digital Marketing / PT Kereta Api Indonesia (Persero)', 'Periode magang di PT KAI sebagai Digital Marketing, membuat konten dan strategi digital marketing untuk meningkatkan awareness dan engagement'],
 ]
-
-const inView = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-60px' }, transition: { duration: 0.6 } }
 
 export default function Creative() {
   useTheme('#101010', '#f4f4f4')
+  const [active, setActive] = useState(null)
   return (
     <div className={s.page}>
       <Navbar variant="dark" sections={[['Services', 'services'], ['Works', 'works'], ['Case study', 'case'], ['Contact', 'contact']]} />
@@ -55,15 +58,13 @@ export default function Creative() {
         </motion.p>
       </section>
 
-      <div className={s.marquee} aria-hidden>
-        <div className={s.track}>
-          {[...services, ...services].map(([n], i) => <span key={i}>{n}</span>)}
-        </div>
-      </div>
-
       <section className={s.about}>
-        {/* TODO: tulis perjalanan di desain dan digital marketing */}
-        <Heading tag="p">Isi ringkasan perjalanan Hanif di dunia desain dan digital marketing: dari mana mulai, apa fokusnya, dan cara kerjanya.</Heading>
+        <Heading tag="p">Hai, Perkenalkan aku Hanif, mahasiswa
+Bisnis Digital Universitas Logistik dan
+Bisnis Internasional. Saya memiliki minat
+terhadap Visual Design, Video Editing,
+Typography, serta aktif dalam organisasi
+kemahasiswaan</Heading>
       </section>
 
       <section id="services" className={s.services}>
@@ -77,34 +78,17 @@ export default function Creative() {
 
       <section id="works" className={s.works}>
         <Heading>Selected works</Heading>
-        <Stagger className={s.grid} gap={0.1}>
-          {projects.map((p) => (
-            <motion.article variants={rise} key={p.name} className={`${s.card} ${s[p.size]}`} tabIndex={0} data-cursor="Details">
+        <Stagger className={s.grid}>
+          {projects.map((p, i) => (
+            <motion.button type="button" variants={rise} key={p.name} className={`${s.card} ${s[p.size]} ${v.trigger}`} onClick={() => setActive(i)} aria-label={`Lihat ${p.name} lebih besar`}>
               <Img src={p.img} alt={p.name} className={s.cardImg} />
+              <span className={v.hint} aria-hidden><Maximize2 size={16} /></span>
               <div className={s.cardTitle}><span>{p.name}</span><span>{p.cat}</span></div>
-              <div className={s.cardInfo}>
-                <dl>
-                  <dt>Peran</dt><dd>{p.role}</dd>
-                  <dt>Objective</dt><dd>{p.objective}</dd>
-                  <dt>Hasil</dt><dd>{p.result}</dd>
-                </dl>
-              </div>
-            </motion.article>
+            </motion.button>
           ))}
         </Stagger>
       </section>
 
-      <section id="case" className={s.caseStudy}>
-        <h2>Case study</h2>
-        <div className={s.caseGrid}>
-          <h3>Nama project unggulan</h3>
-          <div>
-            <h4>Tantangan</h4><p>Isi masalah atau kebutuhan klien.</p>
-            <h4>Proses</h4><p>Isi langkah kerja: riset, konsep, eksekusi.</p>
-            <h4>Hasil</h4><p>Isi dampak yang bisa diukur atau dirasakan.</p>
-          </div>
-        </div>
-      </section>
 
       <section className={s.exp}>
         <h2>Experience</h2>
@@ -117,9 +101,11 @@ export default function Creative() {
 
       <section id="contact" className={s.contact}>
         <h2>Have a project in mind?</h2>
-        <Magnetic><a href={wa} target="_blank" rel="noreferrer" className={s.cta}><MessageCircle size={18} /> Chat via WhatsApp <ArrowUpRight size={18} /></a></Magnetic>
+        <a href={wa} target="_blank" rel="noreferrer" className={s.cta}><MessageCircle size={18} /> Chat via WhatsApp <ArrowUpRight size={18} /></a>
         <Link to="/mc" className={s.switch}>Lihat portfolio Master of Ceremony</Link>
       </section>
+
+      <Viewer items={projects} index={active} onChange={setActive} onClose={() => setActive(null)} />
     </div>
   )
 }

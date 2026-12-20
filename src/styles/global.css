@@ -18,6 +18,3 @@ img { max-width: 100%; display: block; }
 
 section[id], [id='top'] { scroll-margin-top: 72px; }
 
-.cursor { position: fixed; top: 0; left: 0; z-index: 200; pointer-events: none; }
-.cursorDot { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: grid; place-items: center; border-radius: 50%; background: #fff; color: #111; font-size: 13px; font-weight: 500; overflow: hidden; white-space: nowrap; }
-.curtain { position: fixed; inset: 0; z-index: 150; pointer-events: none; }

@@ -62,9 +62,3 @@
   .about p { margin-left: 0; }
 }
 
-.marquee { overflow: hidden; border-block: 1px solid #262626; padding: 20px 0; margin-bottom: clamp(48px, 8vw, 104px); }
-.track { display: flex; width: max-content; animation: slide 32s linear infinite; }
-.track span { margin-right: 56px; font-size: clamp(1.6rem, 3.4vw, 2.8rem); font-weight: 500; letter-spacing: -0.02em; color: transparent; -webkit-text-stroke: 1px #5a5a5a; white-space: nowrap; transition: color .3s, -webkit-text-stroke-color .3s; }
-.track span:hover { color: #4567d8; -webkit-text-stroke-color: #4567d8; }
-.marquee:hover .track { animation-play-state: paused; }
-@keyframes slide { to { transform: translateX(-50%); } }

@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
-import { motion, useScroll } from 'framer-motion'
 import { go } from '../scrollTo.js'
 import s from './Navbar.module.css'
 
@@ -18,7 +17,6 @@ export default function Navbar({ variant = 'light', sections = [] }) {
   const { pathname } = useLocation()
   useEffect(() => setOpen(false), [pathname])
   const close = () => setOpen(false)
-  const { scrollYProgress } = useScroll()
 
   return (
     <header className={`${s.bar} ${s[variant]}`}>
@@ -34,11 +32,10 @@ export default function Navbar({ variant = 'light', sections = [] }) {
         </div>
         <div className={`${s.group} ${s.pages}`}>
           {pages.map(([to, label]) => (
-            <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive ? s.active : '')}>{label}</NavLink>
+            <NavLink key={to} to={to} end={to === '/'} onClick={(e) => { if (to === pathname) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) } close() }} className={({ isActive }) => (isActive ? s.active : '')}>{label}</NavLink>
           ))}
         </div>
       </nav>
-      <motion.span className={s.progress} style={{ scaleX: scrollYProgress }} aria-hidden />
     </header>
   )
 }

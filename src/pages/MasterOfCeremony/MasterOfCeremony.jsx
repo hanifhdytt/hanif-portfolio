@@ -1,16 +1,15 @@
-import { useState, useRef } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { MessageCircle } from 'lucide-react'
 import useTheme from '../../components/useTheme.js'
 import Navbar from '../../components/Navbar/Navbar.jsx'
 import { go } from '../../components/scrollTo.js'
 import { Stagger, Heading, rise } from '../../components/Reveal.jsx'
-import Magnetic from '../../components/Magnetic.jsx'
 import Img from '../../components/Img.jsx'
 import s from './MasterOfCeremony.module.css'
 
-const WA = '62XXXXXXXXXX' // TODO: nomor WhatsApp
+const WA = '6285942594780' // TODO: nomor WhatsApp
 
 const specialization = [
   ['Formal & Corporate Events', 'Seminar, gathering perusahaan, peluncuran produk.'],
@@ -22,29 +21,24 @@ const specialization = [
 
 // TODO: ganti dengan riwayat event asli
 const experience = [
-  ['2024', 'Isi nama event', 'Isi jenis acara dan lokasi'],
-  ['2023', 'Isi nama event', 'Isi jenis acara dan lokasi'],
-  ['2022', 'Isi nama event', 'Isi jenis acara dan lokasi'],
+  ['18 Januari 2026', 'Grand Final Duta Kampus ULBI 2025/2026', 'Campus, ULBI'],
+  ['29 Mei 2026', 'Launching Beasiswa APERTI BUMN dan Talkshow with Deri Kamaludin', 'Corporate, ULBI'],
+  ['22 Oktober 2026', 'Peringatan 4 Dasawarsa ISTMI', 'Corporate, Everjoy Cafe'],
 ]
 
 // Foto: public/images/mc/h1.jpg, h2.jpg, h3.jpg
 const highlights = [
-  ['images/mc/h1.jpg', 'Isi nama event'],
-  ['images/mc/h2.jpg', 'Isi nama event'],
-  ['images/mc/h3.jpg', 'Isi nama event'],
+  ['images/mc/h4.JPG', 'Grand Final Duta Kampus ULBI 2025/2026'],
+  ['images/mc/h5.jpg', 'Master of Ceremony Wisuda-4 ULBI'],
+  ['images/mc/h6.JPG', 'Peringatan 4 Dasawarsa ISTMI'],
 ]
 
 function Figure({ src, cap, right }) {
-  const ref = useRef(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], ['-9%', '9%'])
   return (
-    <figure ref={ref} className={right ? s.right : ''}>
-      <motion.div className={s.frame} initial={{ clipPath: 'inset(0 0 100% 0)' }} whileInView={{ clipPath: 'inset(0 0 0% 0)' }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }}>
-        <motion.div className={s.parallax} style={{ y, scale: 1.2 }}><Img src={src} alt={cap} /></motion.div>
-      </motion.div>
+    <motion.figure className={right ? s.right : ''} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.6 }}>
+      <div className={s.frame}><Img src={src} alt={cap} /></div>
       <figcaption>{cap}</figcaption>
-    </figure>
+    </motion.figure>
   )
 }
 
@@ -72,19 +66,25 @@ export default function MasterOfCeremony() {
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .5, duration: 1 }}>
             Event hosting, public speaking, dan komunikasi profesional. Acara berjalan tertib, hangat, dan tepat waktu.
           </motion.p>
-          <Magnetic><a href="#booking" onClick={go('booking')} className={s.cta}>Booking MC</a></Magnetic>
+          <a href="#booking" onClick={go('booking')} className={s.cta}>Booking MC</a>
         </div>
-        <motion.div className={s.portrait} initial={{ clipPath: 'inset(0 0 100% 0)' }} animate={{ clipPath: 'inset(0 0 0% 0)' }} transition={{ duration: 1.3, delay: 0.2, ease: [0.76, 0, 0.24, 1] }}>
-          <motion.div className={s.parallax} initial={{ scale: 1.25 }} animate={{ scale: 1 }} transition={{ duration: 1.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}>
-            <Img src="images/mc/portrait.jpg" alt="Hanif Hidayat sebagai MC" />
-          </motion.div>
+        <motion.div className={s.portrait} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }}>
+          <Img src="images/mc/portrait.jpeg" alt="Hanif Hidayat sebagai MC" eager />
         </motion.div>
       </section>
 
       <section className={s.about}>
         <h2>Tentang saya sebagai MC</h2>
         {/* TODO: profil MC */}
-        <Heading tag="p">Isi profil MC: gaya membawakan acara, pengalaman, dan nilai yang dibawa ke setiap acara.</Heading>
+        <Heading tag="p">Hai, Perkenalkan aku Hanif,
+mahasiswa Bisnis Digital Universitas
+Logistik dan Bisnis Internasional.
+Perjalanan saya menjadi Public
+Spekaer dimulai pada 3 Februari
+2025. Selain pendidikan formal yang
+sedang saya tempuh saat ini, saya
+juga berperan aktif sebagai
+Ambassador Of ULBI hingga saat ini.</Heading>
       </section>
 
       <section id="experience" className={s.list}>
@@ -108,12 +108,6 @@ export default function MasterOfCeremony() {
             <motion.li variants={rise} key={t}><span><b>{t}</b></span><span>{d}</span></motion.li>
           ))}
         </Stagger>
-      </section>
-
-      <section className={s.testi}>
-        <h2>Testimonials</h2>
-        {/* TODO: tampilkan testimoni setelah terkumpul */}
-        <p>Testimoni dari penyelenggara acara akan ditampilkan di sini.</p>
       </section>
 
       <section id="booking" className={s.booking}>
