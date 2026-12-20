@@ -1,0 +1,40 @@
+.bar { --nb-bg: rgba(246,244,239,.9); --nb-text: #141414; --nb-muted: #77746d; --nb-line: #dcd8cf; --nb-accent: #141414;
+  position: sticky; top: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 16px var(--pad); background: var(--nb-bg); backdrop-filter: blur(10px); border-bottom: 1px solid var(--nb-line); color: var(--nb-text); transition: background .4s, color .4s; }
+.dark { --nb-bg: rgba(16,16,16,.88); --nb-text: #f4f4f4; --nb-muted: #929292; --nb-line: #262626; --nb-accent: #4567d8; }
+.elegant { --nb-bg: rgba(247,245,240,.92); --nb-text: #292824; --nb-muted: #8e8375; --nb-line: #eae5dc; --nb-accent: #b49b7a; }
+.elegant .logo { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; }
+
+.logo { font-weight: 700; text-decoration: none; letter-spacing: -0.01em; white-space: nowrap; color: inherit; }
+.menu { display: flex; align-items: center; gap: 36px; }
+.group { display: flex; align-items: center; gap: 26px; }
+.pages { padding-left: 36px; border-left: 1px solid var(--nb-line); }
+.menu a { text-decoration: none; color: var(--nb-muted); font-size: 15px; white-space: nowrap; transition: color .2s; }
+.menu a:hover { color: var(--nb-text); }
+.menu a.active { color: var(--nb-text); box-shadow: 0 2px 0 var(--nb-accent); }
+.toggle { display: none; background: none; border: 0; color: inherit; cursor: pointer; }
+
+@media (max-width: 1020px) {
+  .pages a { font-size: 14px; }
+  .group { gap: 18px; }
+  .menu, .pages { gap: 20px; }
+  .pages { padding-left: 20px; }
+}
+@media (max-width: 860px) {
+  .toggle { display: block; }
+  .menu { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--nb-bg); backdrop-filter: blur(14px); border-bottom: 1px solid var(--nb-line); display: none; padding-bottom: 8px; }
+  .menu.open { display: flex; }
+  .group { flex-direction: column; align-items: stretch; gap: 0; }
+  .pages { padding-left: 0; border-left: 0; border-top: 1px solid var(--nb-line); margin-top: 8px; padding-top: 8px; }
+  .menu a { padding: 14px var(--pad); font-size: 17px; }
+  .menu a.active { box-shadow: none; color: var(--nb-accent); }
+}
+
+/* Navbar melayang (glass) di atas hero landing page */
+.glass { --nb-bg: rgba(20,20,20,.45); --nb-text: #fff; --nb-muted: rgba(255,255,255,.72); --nb-line: rgba(255,255,255,.22); --nb-accent: #fff;
+  position: fixed; top: 14px; left: var(--pad); right: var(--pad); padding: 10px 14px 10px 24px; border: 1px solid var(--nb-line); border-radius: 999px; }
+@media (max-width: 860px) {
+  .glass .menu { top: calc(100% + 8px); background: rgba(20,20,20,.92); border: 1px solid var(--nb-line); border-radius: 24px; }
+}
+
+.progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--nb-accent); transform-origin: 0 50%; }
+.glass .progress { left: 36px; right: 36px; border-radius: 2px; }
