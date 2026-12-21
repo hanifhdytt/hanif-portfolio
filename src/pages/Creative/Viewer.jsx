@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X, ChevronLeft, ChevronRight, ZoomIn, ZoomOut, ExternalLink } from 'lucide-react'
+import { getImage } from '../../lib/images.js'
 import s from './Viewer.module.css'
 
 const url = (p) => `${import.meta.env.BASE_URL}${p}`
@@ -35,6 +36,8 @@ export default function Viewer({ items, index, onChange, onClose }) {
   })
 
   const p = open ? items[index] : null
+  const info = p && getImage(p.img)
+  const big = info ? url(info.variants[info.variants.length - 1][1]) : p && url(p.img)
   const details = p ? [['Peran', p.role], ['Objective', p.objective], ['Hasil', p.result]].filter(([, v]) => v) : []
 
   return (
@@ -59,7 +62,7 @@ export default function Viewer({ items, index, onChange, onClose }) {
               drag={zoom ? false : 'x'} dragConstraints={{ left: 0, right: 0 }} dragElastic={0.25}
               onDragEnd={(_, info) => { if (info.offset.x < -80) go(1); else if (info.offset.x > 80) go(-1) }}
               onTap={() => setZoom(!zoom)}>
-              <img src={url(p.img)} alt={p.name} draggable={false} className={zoom ? s.imgZoom : s.img} />
+              <img src={big} alt={p.name} draggable={false} className={zoom ? s.imgZoom : s.img} />
             </motion.div>
           </div>
 

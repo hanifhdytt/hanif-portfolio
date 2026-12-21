@@ -1,0 +1,328 @@
+{
+  "images/creative/p1.png": {
+    "width": 3375,
+    "height": 6000,
+    "variants": [
+      [
+        480,
+        "images/creative/p1-480.webp"
+      ],
+      [
+        960,
+        "images/creative/p1-960.webp"
+      ],
+      [
+        1600,
+        "images/creative/p1-1600.webp"
+      ],
+      [
+        2400,
+        "images/creative/p1-2400.webp"
+      ]
+    ]
+  },
+  "images/creative/p2.png": {
+    "width": 1080,
+    "height": 1920,
+    "variants": [
+      [
+        480,
+        "images/creative/p2-480.webp"
+      ],
+      [
+        960,
+        "images/creative/p2-960.webp"
+      ],
+      [
+        1080,
+        "images/creative/p2-1080.webp"
+      ]
+    ]
+  },
+  "images/creative/p3.png": {
+    "width": 3375,
+    "height": 6000,
+    "variants": [
+      [
+        480,
+        "images/creative/p3-480.webp"
+      ],
+      [
+        960,
+        "images/creative/p3-960.webp"
+      ],
+      [
+        1600,
+        "images/creative/p3-1600.webp"
+      ],
+      [
+        2400,
+        "images/creative/p3-2400.webp"
+      ]
+    ]
+  },
+  "images/creative/p4.png": {
+    "width": 1080,
+    "height": 1920,
+    "variants": [
+      [
+        480,
+        "images/creative/p4-480.webp"
+      ],
+      [
+        960,
+        "images/creative/p4-960.webp"
+      ],
+      [
+        1080,
+        "images/creative/p4-1080.webp"
+      ]
+    ]
+  },
+  "images/creative/p5.png": {
+    "width": 1080,
+    "height": 1920,
+    "variants": [
+      [
+        480,
+        "images/creative/p5-480.webp"
+      ],
+      [
+        960,
+        "images/creative/p5-960.webp"
+      ],
+      [
+        1080,
+        "images/creative/p5-1080.webp"
+      ]
+    ]
+  },
+  "images/creative/p6.png": {
+    "width": 1280,
+    "height": 720,
+    "variants": [
+      [
+        480,
+        "images/creative/p6-480.webp"
+      ],
+      [
+        960,
+        "images/creative/p6-960.webp"
+      ],
+      [
+        1280,
+        "images/creative/p6-1280.webp"
+      ]
+    ]
+  },
+  "images/creative/p7.png": {
+    "width": 2306,
+    "height": 3250,
+    "variants": [
+      [
+        480,
+        "images/creative/p7-480.webp"
+      ],
+      [
+        960,
+        "images/creative/p7-960.webp"
+      ],
+      [
+        1600,
+        "images/creative/p7-1600.webp"
+      ],
+      [
+        2306,
+        "images/creative/p7-2306.webp"
+      ]
+    ]
+  },
+  "images/creative/p8.png": {
+    "width": 500,
+    "height": 500,
+    "variants": [
+      [
+        480,
+        "images/creative/p8-480.webp"
+      ],
+      [
+        500,
+        "images/creative/p8-500.webp"
+      ]
+    ]
+  },
+  "images/mc/h1.JPG": {
+    "width": 3376,
+    "height": 6000,
+    "variants": [
+      [
+        480,
+        "images/mc/h1-480.webp"
+      ],
+      [
+        960,
+        "images/mc/h1-960.webp"
+      ],
+      [
+        1600,
+        "images/mc/h1-1600.webp"
+      ],
+      [
+        2400,
+        "images/mc/h1-2400.webp"
+      ]
+    ]
+  },
+  "images/mc/h2.jpeg": {
+    "width": 720,
+    "height": 1280,
+    "variants": [
+      [
+        480,
+        "images/mc/h2-480.webp"
+      ],
+      [
+        720,
+        "images/mc/h2-720.webp"
+      ]
+    ]
+  },
+  "images/mc/h3.jpeg": {
+    "width": 2340,
+    "height": 4160,
+    "variants": [
+      [
+        480,
+        "images/mc/h3-480.webp"
+      ],
+      [
+        960,
+        "images/mc/h3-960.webp"
+      ],
+      [
+        1600,
+        "images/mc/h3-1600.webp"
+      ],
+      [
+        2340,
+        "images/mc/h3-2340.webp"
+      ]
+    ]
+  },
+  "images/mc/h4.JPG": {
+    "width": 6000,
+    "height": 4000,
+    "variants": [
+      [
+        480,
+        "images/mc/h4-480.webp"
+      ],
+      [
+        960,
+        "images/mc/h4-960.webp"
+      ],
+      [
+        1600,
+        "images/mc/h4-1600.webp"
+      ],
+      [
+        2400,
+        "images/mc/h4-2400.webp"
+      ]
+    ]
+  },
+  "images/mc/h5.jpg": {
+    "width": 7008,
+    "height": 4672,
+    "variants": [
+      [
+        480,
+        "images/mc/h5-480.webp"
+      ],
+      [
+        960,
+        "images/mc/h5-960.webp"
+      ],
+      [
+        1600,
+        "images/mc/h5-1600.webp"
+      ],
+      [
+        2400,
+        "images/mc/h5-2400.webp"
+      ]
+    ]
+  },
+  "images/mc/h6.JPG": {
+    "width": 5472,
+    "height": 3648,
+    "variants": [
+      [
+        480,
+        "images/mc/h6-480.webp"
+      ],
+      [
+        960,
+        "images/mc/h6-960.webp"
+      ],
+      [
+        1600,
+        "images/mc/h6-1600.webp"
+      ],
+      [
+        2400,
+        "images/mc/h6-2400.webp"
+      ]
+    ]
+  },
+  "images/mc/portrait.jpeg": {
+    "width": 720,
+    "height": 817,
+    "variants": [
+      [
+        480,
+        "images/mc/portrait-480.webp"
+      ],
+      [
+        720,
+        "images/mc/portrait-720.webp"
+      ]
+    ]
+  },
+  "images/mc/portrait.png": {
+    "width": 2025,
+    "height": 1350,
+    "variants": [
+      [
+        480,
+        "images/mc/portrait-480.webp"
+      ],
+      [
+        960,
+        "images/mc/portrait-960.webp"
+      ],
+      [
+        1600,
+        "images/mc/portrait-1600.webp"
+      ],
+      [
+        2025,
+        "images/mc/portrait-2025.webp"
+      ]
+    ]
+  },
+  "images/profile/hanif.jpg": {
+    "width": 720,
+    "height": 1222,
+    "variants": [
+      [
+        480,
+        "images/profile/hanif-480.webp"
+      ],
+      [
+        720,
+        "images/profile/hanif-720.webp"
+      ]
+    ]
+  }
+}

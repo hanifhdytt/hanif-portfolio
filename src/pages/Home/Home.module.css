@@ -57,22 +57,45 @@
 .contact footer { margin-top: clamp(48px, 8vw, 100px); color: #8a867e; font-size: 14px; }
 
 @media (max-width: 900px) {
-  .photo { width: 100%; -webkit-mask-image: none; mask-image: none; }
-  .heroImg { object-position: 50% 28%; }
-  .shade { background: linear-gradient(0deg, rgba(5,15,10,.9) 0%, rgba(5,15,10,.35) 55%, rgba(5,15,10,.3) 100%); }
   .glass { width: 150px; }
   .mcHead { grid-template-columns: 1fr; gap: 24px; }
   .stagger { grid-template-columns: 1fr 1fr; }
   .mcard:nth-child(even) { margin-top: 40px; }
 }
 @media (max-width: 640px) {
-  .heroInner { padding-top: 110px; }
   .bottom { flex-direction: column; align-items: flex-start; }
   .trio { grid-template-columns: 1fr; }
   .pcard, .pcard.mid { aspect-ratio: 4 / 4.6; }
   .workFoot { flex-direction: column; align-items: flex-start; }
-  .stagger { grid-template-columns: 1fr; }
-  .mcard:nth-child(even) { margin-top: 0; }
-  .mcard, .mcard:nth-child(even) { aspect-ratio: 4 / 4.6; }
+  .stagger { gap: 12px; }
+  .mcard, .mcard:nth-child(even) { aspect-ratio: 3 / 4; border-radius: 16px; }
+  .mcard:nth-child(even) { margin-top: 28px; }
+  .mcard .cap { padding: 32px 12px 12px; font-size: 13px; }
+  .tagPill { top: 10px; left: 10px; padding: 4px 10px; font-size: 11px; }
+  .box { display: block; width: fit-content; margin: 14px auto; font-size: 12px; }
 }
 
+
+@media (hover: none) { .pcard:hover .pimg, .mcard:hover .pimg { transform: none; } }
+@media (max-width: 1024px) and (min-width: 641px) { .trio { gap: 14px; } .workFoot { gap: 16px; } }
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero { min-height: 0; }
+  .heroInner { padding-top: 92px; gap: 24px; }
+  .copy h1 { font-size: 1.9rem; }
+  .sub { margin: 12px 0 18px; }
+}
+
+/* HP & tablet tegak: foto di atas (wajah tidak tertutup teks), teks di bawahnya */
+@media (max-width: 900px) and (orientation: portrait), (max-width: 560px) {
+  .hero { display: flex; flex-direction: column; min-height: 0; }
+  .photo { position: relative; inset: auto; width: 100%; height: min(78svh, 135vw); -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); }
+  .heroImg { object-position: 50% 55%; }
+  .shade { display: none; }
+  .heroInner { min-height: 0; margin-top: -84px; padding: 0 var(--pad) 28px; gap: 24px; }
+  .copy h1 { font-size: clamp(1.8rem, 8vw, 2.6rem); }
+  .sub { margin: 16px 0 22px; font-size: 1rem; }
+  .bottom { flex-direction: column; align-items: stretch; }
+  .quick { width: 100%; flex-wrap: nowrap; }
+  .glass { flex: 1; width: auto; min-width: 0; }
+  .socials { align-self: flex-start; }
+}

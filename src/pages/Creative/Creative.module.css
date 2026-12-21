@@ -56,9 +56,23 @@
 @media (max-width: 820px) {
   .nav nav a:not(:last-child) { display: none; }
   .services ul { grid-template-columns: 1fr; }
-  .big, .tall, .wide { grid-column: span 12; min-height: 340px; }
   .caseGrid { grid-template-columns: 1fr; gap: 24px; }
   .exp li { grid-template-columns: 1fr; gap: 4px; }
   .about p { margin-left: 0; }
 }
 
+
+@media (max-width: 1024px) {
+  .services ul { grid-template-columns: repeat(2, 1fr); }
+  .big, .tall { grid-column: span 6; min-height: 380px; }
+  .wide { min-height: 340px; }
+}
+@media (max-width: 640px) {
+  .services ul { grid-template-columns: 1fr; }
+  .grid { gap: 12px; }
+  /* di HP gambar tampil utuh (tidak dipotong), tinggi mengikuti rasio asli */
+  .big, .tall, .wide { grid-column: span 12; min-height: 200px; }
+  .cardImg { position: static; display: block; width: 100%; height: auto; }
+  .cardTitle { flex-direction: column; gap: 2px; }
+}
+@media (hover: none) { .card:hover .cardImg { transform: none; } }

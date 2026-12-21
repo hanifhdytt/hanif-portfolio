@@ -36,3 +36,8 @@
   .glass .menu { top: calc(100% + 8px); background: rgba(20,20,20,.92); border: 1px solid var(--nb-line); border-radius: 24px; }
 }
 
+
+@media (max-width: 860px) {
+  .menu { max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px); overflow-y: auto; }
+  .toggle { padding: 10px; margin: -10px; }
+}

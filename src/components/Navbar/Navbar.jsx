@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { go } from '../scrollTo.js'
@@ -17,9 +17,19 @@ export default function Navbar({ variant = 'light', sections = [] }) {
   const { pathname } = useLocation()
   useEffect(() => setOpen(false), [pathname])
   const close = () => setOpen(false)
+  const ref = useRef(null)
+
+  useEffect(() => {
+    if (!open) return
+    const outside = (e) => { if (!ref.current?.contains(e.target)) setOpen(false) }
+    const esc = (e) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('keydown', esc)
+    return () => { document.removeEventListener('pointerdown', outside); document.removeEventListener('keydown', esc) }
+  }, [open])
 
   return (
-    <header className={`${s.bar} ${s[variant]}`}>
+    <header ref={ref} className={`${s.bar} ${s[variant]}`}>
       <Link to="/" className={s.logo}>Hanif Hidayat</Link>
       <button className={s.toggle} onClick={() => setOpen(!open)} aria-label={open ? 'Tutup menu' : 'Buka menu'} aria-expanded={open}>
         {open ? <X size={22} /> : <Menu size={22} />}

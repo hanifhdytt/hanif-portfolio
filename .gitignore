@@ -1,2 +1,4 @@
 node_modules
 dist
+Add-Content .gitignore "public/images/**/*-[0-9][0-9][0-9].webp"
+Add-Content .gitignore "public/images/**/*-[0-9][0-9][0-9][0-9].webp"
