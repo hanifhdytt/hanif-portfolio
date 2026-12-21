@@ -76,13 +76,13 @@ export default function MasterOfCeremony() {
       <section className={s.about}>
         <h2>Tentang saya sebagai MC</h2>
         {/* TODO: profil MC */}
-        <Heading tag="p">Hai, Perkenalkan aku Hanif,
+        <Heading tag="p">Hai, Perkenalkan Aku Hanif,
 mahasiswa Bisnis Digital Universitas
 Logistik dan Bisnis Internasional.
-Perjalanan saya menjadi Public
+Perjalanan Aku menjadi Public
 Spekaer dimulai pada 3 Februari
 2025. Selain pendidikan formal yang
-sedang saya tempuh saat ini, saya
+sedang Aku tempuh saat ini, Aku
 juga berperan aktif sebagai
 Ambassador Of ULBI hingga saat ini.</Heading>
       </section>
